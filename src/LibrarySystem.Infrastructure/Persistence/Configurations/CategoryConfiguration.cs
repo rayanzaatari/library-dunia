@@ -9,6 +9,6 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
     public void Configure(EntityTypeBuilder<Category> builder)
     {
         builder.Property(c => c.Name).HasMaxLength(100).IsRequired();
-        builder.Ignore(c => c.Books);
+        builder.Navigation(c => c.Books).HasField("_books");
     }
 }

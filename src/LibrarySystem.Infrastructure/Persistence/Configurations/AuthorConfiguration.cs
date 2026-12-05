@@ -9,6 +9,6 @@ public class AuthorConfiguration : IEntityTypeConfiguration<Author>
     public void Configure(EntityTypeBuilder<Author> builder)
     {
         builder.Property(a => a.Name).HasMaxLength(100).IsRequired();
-        builder.Ignore(a => a.Books);
+        builder.Navigation(a => a.Books).HasField("_books");
     }
 }
