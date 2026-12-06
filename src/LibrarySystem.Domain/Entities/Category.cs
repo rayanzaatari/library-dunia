@@ -5,7 +5,10 @@ public class Category
     private Category() { }
     public Category(string name)
     {
-        Name = name;
+         if (string.IsNullOrWhiteSpace(name))
+        throw new DomainException("Category_InvalidName");
+
+    Name = name;
     }
 
     public int Id { get; private set; }
