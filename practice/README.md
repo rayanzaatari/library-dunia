@@ -2,9 +2,8 @@
 
 ## Encapsulation
 
- In  a class LibraryItem, we wrote Title{ get; } and dont write set because the set used to assign a value 
-,but get used to retrieve a value or read it, also we remove the set method to protect the data and prevent
-objects from changing the value and the title is assinged only once  through the constructor.
+Encapsulation protects data by restricting direct access to fields. Using private fields prevents other classes from changing the data incorrectly.
+Read-only properties allow data to be assigned during construction without allowing unwanted modifications later.
 
 ## Inheritance
 
@@ -15,7 +14,8 @@ them inside the Dvd class.The Dvd inherits the Title from LibraryItem without ne
 
 Since the foreach loop goes through each item in the library, and each item knows its actual type whether
 its Book or Dvd, also the loop calls item.LoanDays, and each object returns its own value 14 for book and 
-5 for Titanic.
+5 for Titanic.Polymorphism allows different types of LibraryItem, such as Book and Dvd, to be treated through the same parent class.
+Each type can provide its own implementation of LoanDays.
 
 ## Abstraction 
 
