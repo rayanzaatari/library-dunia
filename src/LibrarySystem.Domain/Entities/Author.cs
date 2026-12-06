@@ -5,7 +5,10 @@ public class Author
     private Author() { }
     public Author(string name)
     {
-        Name = name;
+        if (string.IsNullOrWhiteSpace(name))
+        throw new DomainException("Author_InvalidName");
+
+    Name = name;
     }
 
     public int Id { get; private set; }
