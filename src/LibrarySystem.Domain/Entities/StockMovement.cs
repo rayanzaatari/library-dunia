@@ -15,9 +15,9 @@ public class StockMovement
         CreatedAtUtc = nowUtc;
     }
 
-    public int Id { get; private set; }
-    public int BookId { get; private set; }
-    public int Quantity { get; private set; }
-    public string Reason { get; private set; } = string.Empty;
-    public DateTime CreatedAtUtc { get; private set; }
+    public int Id { get; set; }
+    public int BookId { get; set; }
+    public int Quantity { get; set; }
+    public string Reason { get; set; } = string.Empty;
+    public DateTime CreatedAtUtc { get; set; }
 }
