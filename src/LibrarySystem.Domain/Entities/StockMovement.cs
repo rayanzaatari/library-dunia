@@ -1,4 +1,7 @@
+using System;
+
 namespace LibrarySystem.Domain.Entities;
+
 
 public class StockMovement
 {
