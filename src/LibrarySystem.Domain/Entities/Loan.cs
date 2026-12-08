@@ -21,7 +21,7 @@ public class Loan
     public bool IsOverdue(DateTime nowUtc) => ReturnedAtUtc is null && nowUtc > DueAtUtc;
     public void Return(DateTime nowUtc)
     {
-        if (ReturnedAtUtc is not null) throw new DomainException("Loan_AlreadyReturned");
-        ReturnedAtUtc = nowUtc;
+        if (string.IsNullOrWhiteSpace(borrowerId))
+            throw new DomainException("Loan_BorrowerRequired");
     }
 }
