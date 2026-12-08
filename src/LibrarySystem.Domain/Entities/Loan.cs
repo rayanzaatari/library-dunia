@@ -6,6 +6,9 @@ public class Loan
     private Loan() { }
     public Loan(int bookId, string borrowerId, DateTime nowUtc, int loanDays)
     {
+        if (string.IsNullOrWhiteSpace(borrowerId))
+            throw new DomainException("Loan_BorrowerRequired");
+
         BookId = bookId;
         BorrowerId = borrowerId;
         BorrowedAtUtc = nowUtc;
@@ -21,7 +24,7 @@ public class Loan
     public bool IsOverdue(DateTime nowUtc) => ReturnedAtUtc is null && nowUtc > DueAtUtc;
     public void Return(DateTime nowUtc)
     {
-        if (string.IsNullOrWhiteSpace(borrowerId))
-            throw new DomainException("Loan_BorrowerRequired");
+        if (ReturnedAtUtc is not null) throw new DomainException("Loan_AlreadyReturned");
+        ReturnedAtUtc = nowUtc;
     }
 }
