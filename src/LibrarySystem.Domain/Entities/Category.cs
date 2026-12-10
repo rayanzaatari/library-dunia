@@ -1,10 +1,17 @@
+
+using LibrarySystem.Domain.Common;
+
 namespace LibrarySystem.Domain.Entities;
 
 public class Category
 {
     private Category() { }
+
     public Category(string name)
     {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new DomainException("Category_InvalidName");
+
         Name = name;
     }
 
@@ -17,8 +24,5 @@ public class Category
     public void AddBook(Book book)
     {
         _books.Add(book);
-
     }
 }
-
-    

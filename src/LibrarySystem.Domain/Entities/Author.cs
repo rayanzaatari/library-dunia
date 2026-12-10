@@ -1,10 +1,17 @@
+
+using LibrarySystem.Domain.Common;
+
 namespace LibrarySystem.Domain.Entities;
 
 public class Author
 {
     private Author() { }
+
     public Author(string name)
     {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new DomainException("Author_InvalidName");
+
         Name = name;
     }
 
@@ -17,7 +24,5 @@ public class Author
     public void AddBook(Book book)
     {
         _books.Add(book);
-
     }
-
 }

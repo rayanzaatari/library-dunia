@@ -4,15 +4,21 @@ namespace LibrarySystem.Domain.Entities;
 public class Loan
 {
     private Loan() { }
-    public Loan(int bookId, string borrowerId, DateTime nowUtc, int loanDays)
-    {
-        if (loanDays < 1)
+    
+public Loan(int bookId, string borrowerId, DateTime nowUtc, int loanDays)
+{
+    if (string.IsNullOrWhiteSpace(borrowerId))
+        throw new DomainException("Loan_BorrowerRequired");
+
+    if (loanDays < 1)
         throw new DomainException("Loan_InvalidDays");
-        
-        BookId = bookId;
-        BorrowerId = borrowerId;
-        BorrowedAtUtc = nowUtc;
-        DueAtUtc = nowUtc.AddDays(loanDays);
+
+    BookId = bookId;
+    BorrowerId = borrowerId;
+    BorrowedAtUtc = nowUtc;
+    DueAtUtc = nowUtc.AddDays(loanDays);
+
+
     }
     public int Id { get; private set; }
     public int BookId { get; private set; }
