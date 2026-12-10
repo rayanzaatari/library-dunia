@@ -1,1 +1,10 @@
+\# Database Diagram
+
+
+
+This folder contains the database diagram for the Library Dunia project.
+
+
+
+The database diagram shows the tables, columns, primary keys, foreign keys, and relationships between the tables.
 
