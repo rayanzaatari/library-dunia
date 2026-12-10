@@ -6,6 +6,9 @@ public class Loan
     private Loan() { }
     public Loan(int bookId, string borrowerId, DateTime nowUtc, int loanDays)
     {
+        if (string.IsNullOrWhiteSpace(borrowerId))
+            throw new DomainException("Loan_BorrowerRequired");
+
         BookId = bookId;
         BorrowerId = borrowerId;
         BorrowedAtUtc = nowUtc;
