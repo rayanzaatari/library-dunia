@@ -55,7 +55,7 @@ Open `src/LibrarySystem.Web/appsettings.json` and add:
 ```json
 
 {
- "ConnectionStrings": "LibraryDb": "Server=YOUR\_SERVER;Database=LibraryDuniaDB;Trusted\_Connection=True;TrustServerCertificate=True;"
+ "ConnectionStrings": "LibraryDb": "Local\SQLEXPRESS;Database=LibraryDuniaDB;Trusted\_Connection=True;TrustServerCertificate=True;"
  }
 
 
@@ -106,9 +106,9 @@ Do not commit real passwords or private connection details to GitHub.
 
  ```bash
 
-&#x20;  dotnet build LibrarySystem.slnx
+ dotnet build LibrarySystem.slnx
 
-&#x20;  ```
+ ```
 
 
 
@@ -116,11 +116,11 @@ Do not commit real passwords or private connection details to GitHub.
 
 
 
-&#x20;  ```bash
+ ```bash
 
-&#x20;  dotnet ef database update -p src/LibrarySystem.Infrastructure -s src/LibrarySystem.Web
+ dotnet ef database update -p src/LibrarySystem.Infrastructure -s src/LibrarySystem.Web
 
-&#x20;  ```
+  ```
 
 
 
@@ -128,11 +128,11 @@ Do not commit real passwords or private connection details to GitHub.
 
 
 
-&#x20;  ```bash
+  ```bash
 
-&#x20;  dotnet run --project src/LibrarySystem.Web
+  dotnet run --project src/LibrarySystem.Web
 
-&#x20;  ```
+  ```
 
 
 
