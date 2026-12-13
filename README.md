@@ -55,14 +55,10 @@ Open `src/LibrarySystem.Web/appsettings.json` and add:
 ```json
 
 {
+ "ConnectionStrings": "LibraryDb": "Server=YOUR\_SERVER;Database=LibraryDuniaDB;Trusted\_Connection=True;TrustServerCertificate=True;"
+ }
 
-&#x20; "ConnectionStrings": {
 
-&#x20;   "LibraryDb": "Server=YOUR\_SERVER;Database=LibraryDuniaDB;Trusted\_Connection=True;TrustServerCertificate=True;"
-
-&#x20; }
-
-}
 
 ```
 
@@ -84,11 +80,11 @@ Do not commit real passwords or private connection details to GitHub.
 
 
 
-&#x20;  ```bash
+ ```bash
 
-&#x20;  git clone https://github.com/rayanzaatari/library-dunia.git
+ git clone https://github.com/rayanzaatari/library-dunia.git
 
-&#x20;  ```
+  ```
 
 
 
@@ -96,11 +92,11 @@ Do not commit real passwords or private connection details to GitHub.
 
 
 
-&#x20;  ```bash
+ ```bash
 
-&#x20;  dotnet restore LibrarySystem.slnx
+  dotnet restore LibrarySystem.slnx
 
-&#x20;  ```
+ ```
 
 
 
@@ -108,7 +104,7 @@ Do not commit real passwords or private connection details to GitHub.
 
 
 
-&#x20;  ```bash
+ ```bash
 
 &#x20;  dotnet build LibrarySystem.slnx
 
