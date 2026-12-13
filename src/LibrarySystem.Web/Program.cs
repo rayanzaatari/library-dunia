@@ -1,12 +1,17 @@
 using LibrarySystem.Infrastructure;
+using LibrarySystem.Infrastructure.Identity;
+
 var builder = WebApplication.CreateBuilder(args);
 
 
+builder.Configuration.AddUserSecrets<Program>();
+
 builder.Services.AddControllersWithViews();
 builder.Services.AddInfrastructure(builder.Configuration);
+
 var app = builder.Build();
 
-
+await IdentitySeeder.SeedAsync(app.Services, app.Configuration);
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
