@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Books" xml:space="preserve"><value>الكتب</value></data>
+  <data name="Authors" xml:space="preserve"><value>المؤلفون</value></data>
+  <data name="Categories" xml:space="preserve"><value>التصنيفات</value></data>
+  <data name="Login" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Register" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Privacy" xml:space="preserve"><value>الخصوصية</value></data>
+  <data name="Nav_Books" xml:space="preserve"><value>الكتب</value></data>
+  <data name="Nav_Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Loan_Book" xml:space="preserve"><value>الكتاب</value></data>
+  <data name="Loan_NoCopies" xml:space="preserve"><value>لا توجد نسخ متاحة.</value></data>
+  <data name="Loan_LimitReached" xml:space="preserve"><value>تم بلوغ الحد الأقصى للإعارة.</value></data>
+  <data name="Validation_Required" xml:space="preserve"><value>حقل {0} مطلوب.</value></data>
+</root>
