@@ -1,4 +1,4 @@
-
+using Microsoft.Extensions.Localization;
 using LibrarySystem.Web.ViewModels;
 using LibrarySystem.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
@@ -8,24 +8,25 @@ namespace LibrarySystem.Web.Controllers;
 
 public class AccountController : Controller
 {
+    private readonly IStringLocalizer<SharedResource> _localizer;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
 
     public AccountController(
         UserManager<ApplicationUser> userManager,
-        SignInManager<ApplicationUser> signInManager)
+        SignInManager<ApplicationUser> signInManager,
+        IStringLocalizer<SharedResource> localizer)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _localizer = localizer;
     }
-
 
     [HttpGet]
     public IActionResult Register()
     {
         return View();
     }
-
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -70,13 +71,11 @@ public class AccountController : Controller
         return RedirectToAction("Index", "Home");
     }
 
-
     [HttpGet]
     public IActionResult Login()
     {
         return View();
     }
-
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -89,7 +88,7 @@ public class AccountController : Controller
 
         if (user == null || !user.IsActive)
         {
-            ModelState.AddModelError("", "Invalid login attempt.");
+            ModelState.AddModelError("", _localizer["InvalidLoginAttempt"]);
             return View(model);
         }
 
@@ -100,10 +99,9 @@ public class AccountController : Controller
         if (result.Succeeded)
             return RedirectToAction("Index", "Home");
 
-        ModelState.AddModelError("", "Invalid login attempt.");
+        ModelState.AddModelError("", _localizer["InvalidLoginAttempt"]);
         return View(model);
     }
-
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -112,7 +110,6 @@ public class AccountController : Controller
         await _signInManager.SignOutAsync();
         return RedirectToAction("Index", "Home");
     }
-
 
     [HttpGet]
     public IActionResult AccessDenied()
