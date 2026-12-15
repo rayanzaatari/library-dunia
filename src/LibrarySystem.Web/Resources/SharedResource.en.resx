@@ -1,18 +1,72 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="Home" xml:space="preserve"><value>Home</value></data>
-  <data name="Books" xml:space="preserve"><value>Books</value></data>
-  <data name="Authors" xml:space="preserve"><value>Authors</value></data>
-  <data name="Categories" xml:space="preserve"><value>Categories</value></data>
-  <data name="Login" xml:space="preserve"><value>Login</value></data>
-  <data name="Register" xml:space="preserve"><value>Register</value></data>
-  <data name="Logout" xml:space="preserve"><value>Logout</value></data>
-  <data name="Privacy" xml:space="preserve"><value>Privacy</value></data>
-  <data name="Nav_Books" xml:space="preserve"><value>Books</value></data>
-  <data name="Nav_Language" xml:space="preserve"><value>Language</value></data>
-  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
-  <data name="Loan_Book" xml:space="preserve"><value>Book</value></data>
-  <data name="Loan_NoCopies" xml:space="preserve"><value>No copies are available.</value></data>
-  <data name="Loan_LimitReached" xml:space="preserve"><value>Loan limit reached.</value></data>
-  <data name="Validation_Required" xml:space="preserve"><value>{0} is required.</value></data>
+  <data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Books" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Authors" xml:space="preserve">
+    <value>Authors</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="Nav_Books" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Nav_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Loan_Book" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="Loan_NoCopies" xml:space="preserve">
+    <value>No copies are available.</value>
+  </data>
+  <data name="Loan_LimitReached" xml:space="preserve">
+    <value>Loan limit reached.</value>
+  </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>{0} is required.</value>
+  </data>
+  <data name="AccessDeniedMessage" xmlns:d2p1="preserve" xml:space="preserve">
+    <value>You do not have permission to access this page.</value>
+  </data>
+  <data name="CreateAccount" xmlns:d2p1="preserve" xml:space="preserve">
+    <value>Create Account</value>
+  </data>
+  <data name="AccessDenied" xmlns:d2p1="preserve" xml:space="preserve">
+    <value>Access Denied</value>
+  </data>
+  <data name="NoAccount" xmlns:d2p1="preserve" xml:space="preserve">
+    <value>Don't have an account?</value>
+  </data>
+  <data name="InvalidLoginAttempt" xmlns:d2p1="preserve" xml:space="preserve">
+    <value>Invalid login attempt.</value>
+  </data>
+  <data name="RegisterHere" xmlns:d2p1="preserve" xml:space="preserve">
+    <value>Register here</value>
+  </data>
+  <data name="RememberMe" xmlns:d2p1="preserve" xml:space="preserve">
+    <value>Remember Me</value>
+  </data>
+  <data name="ReturnHome" xmlns:d2p1="preserve" xml:space="preserve">
+    <value>Return to Home</value>
+  </data>
 </root>
