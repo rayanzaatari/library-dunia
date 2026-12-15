@@ -1,40 +1,18 @@
-\## Description
+## Description
 
+Describe the changes made in this pull request.
 
+## Changes Made
 
-&#x20;Describe the changes made in this pull request.
+-
+-
 
+## Testing
 
+- [ ] The solution builds successfully.
+- [ ] Tests pass.
+- [ ] Changes have been reviewed.
 
-\## Changes Made
-
-
-
-\- 
-
-\- 
-
-
-
-\## Testing
-
-
-
-\- \[ ] The solution builds successfully.
-
-\- \[ ] Tests pass.
-
-\- \[ ] Changes have been reviewed.
-
-
-
-\## Related Issue
-
-
+## Related Issue
 
 Closes #
-
-
-
-
-
