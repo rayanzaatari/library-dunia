@@ -74,3 +74,17 @@ Do not commit real passwords or private connection details to GitHub.
 
 
 
+## Admin Account Setup
+
+The application requires an Admin email and password stored securely using User Secrets.
+
+Run these commands from the project root:
+
+```powershell
+dotnet user-secrets set "Seed:AdminEmail" "admin@example.com" --project src/LibrarySystem.Web
+dotnet user-secrets set "Seed:AdminPassword" "YourStrongPassword" --project src/LibrarySystem.Web
+```
+
+Replace the example email and password with your own Admin credentials.
+
+Do not commit real credentials or passwords to the repository.
