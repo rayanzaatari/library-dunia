@@ -74,7 +74,6 @@ Do not commit real passwords or private connection details to GitHub.
 
 
 
-
 ## Admin Account Setup
 
 The application requires an Admin email and password stored securely using User Secrets.
