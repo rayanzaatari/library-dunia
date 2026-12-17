@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Books" xml:space="preserve"><value>Books</value></data>
+  <data name="Authors" xml:space="preserve"><value>Authors</value></data>
+  <data name="Categories" xml:space="preserve"><value>Categories</value></data>
+  <data name="Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Register" xml:space="preserve"><value>Register</value></data>
+  <data name="Logout" xml:space="preserve"><value>Logout</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="Nav_Books" xml:space="preserve"><value>Books</value></data>
+  <data name="Nav_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Loan_Book" xml:space="preserve"><value>Book</value></data>
+  <data name="Loan_NoCopies" xml:space="preserve"><value>No copies are available.</value></data>
+  <data name="Loan_LimitReached" xml:space="preserve"><value>Loan limit reached.</value></data>
+  <data name="Validation_Required" xml:space="preserve"><value>{0} is required.</value></data>
+</root>
