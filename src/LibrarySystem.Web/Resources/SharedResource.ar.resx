@@ -1,72 +1,111 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="Home" xml:space="preserve">
+	<data name="Home" xml:space="preserve">
     <value>الرئيسية</value>
   </data>
-  <data name="Books" xml:space="preserve">
+	<data name="Books" xml:space="preserve">
     <value>الكتب</value>
   </data>
-  <data name="Authors" xml:space="preserve">
+	<data name="Authors" xml:space="preserve">
     <value>المؤلفون</value>
   </data>
-  <data name="Categories" xml:space="preserve">
+	<data name="Categories" xml:space="preserve">
     <value>التصنيفات</value>
   </data>
-  <data name="Login" xml:space="preserve">
+	<data name="Login" xml:space="preserve">
     <value>تسجيل الدخول</value>
   </data>
-  <data name="Register" xml:space="preserve">
+	<data name="Register" xml:space="preserve">
     <value>إنشاء حساب</value>
   </data>
-  <data name="Logout" xml:space="preserve">
+	<data name="Logout" xml:space="preserve">
     <value>تسجيل الخروج</value>
   </data>
-  <data name="Privacy" xml:space="preserve">
+	<data name="Privacy" xml:space="preserve">
     <value>الخصوصية</value>
   </data>
-  <data name="Nav_Books" xml:space="preserve">
+	<data name="Nav_Books" xml:space="preserve">
     <value>الكتب</value>
   </data>
-  <data name="Nav_Language" xml:space="preserve">
+	<data name="Nav_Language" xml:space="preserve">
     <value>اللغة</value>
   </data>
-  <data name="Common_Delete" xml:space="preserve">
+	<data name="Common_Delete" xml:space="preserve">
     <value>حذف</value>
   </data>
-  <data name="Loan_Book" xml:space="preserve">
+	<data name="Loan_Book" xml:space="preserve">
     <value>الكتاب</value>
   </data>
-  <data name="Loan_NoCopies" xml:space="preserve">
+	<data name="Loan_NoCopies" xml:space="preserve">
     <value>لا توجد نسخ متاحة.</value>
   </data>
-  <data name="Loan_LimitReached" xml:space="preserve">
+	<data name="Loan_LimitReached" xml:space="preserve">
     <value>تم بلوغ الحد الأقصى للإعارة.</value>
   </data>
-  <data name="Validation_Required" xml:space="preserve">
+	<data name="Validation_Required" xml:space="preserve">
     <value>حقل {0} مطلوب.</value>
   </data>
-  <data name="AccessDeniedMessage" xmlns:d2p1="preserve" xml:space="preserve">
+	<data name="AccessDeniedMessage" xml:space="preserve">
     <value>ليس لديك صلاحية للوصول إلى هذه الصفحة.</value>
   </data>
-  <data name="CreateAccount" xmlns:d2p1="preserve" xml:space="preserve">
+	<data name="CreateAccount" xml:space="preserve">
     <value>إنشاء حساب</value>
   </data>
-  <data name="AccessDenied" xmlns:d2p1="preserve" xml:space="preserve">
+	<data name="AccessDenied" xml:space="preserve">
     <value>تم رفض الوصول</value>
   </data>
-  <data name="NoAccount" xmlns:d2p1="preserve" xml:space="preserve">
+	<data name="NoAccount" xml:space="preserve">
     <value>ليس لديك حساب؟</value>
   </data>
-  <data name="InvalidLoginAttempt" xmlns:d2p1="preserve" xml:space="preserve">
+	<data name="InvalidLoginAttempt" xml:space="preserve">
     <value>محاولة تسجيل الدخول غير صحيحة.</value>
   </data>
-  <data name="RegisterHere" xmlns:d2p1="preserve" xml:space="preserve">
+	<data name="RegisterHere" xml:space="preserve">
     <value>سجل هنا</value>
   </data>
-  <data name="RememberMe" xmlns:d2p1="preserve" xml:space="preserve">
+	<data name="RememberMe" xml:space="preserve">
     <value>تذكرني</value>
   </data>
-  <data name="ReturnHome" xmlns:d2p1="preserve" xml:space="preserve">
+	<data name="ReturnHome" xml:space="preserve">
     <value>العودة إلى الرئيسية</value>
+  </data>
+	<data name="HomePageTitle" xml:space="preserve">
+    <value>الصفحة الرئيسية</value>
+  </data>
+	<data name="Welcome" xml:space="preserve">
+    <value>أهلاً وسهلاً</value>
+  </data>
+	<data name="LearnAbout" xml:space="preserve">
+    <value>تعرّف على</value>
+  </data>
+	<data name="BuildingWebApps" xml:space="preserve">
+    <value>إنشاء تطبيقات الويب باستخدام ASP.NET Core</value>
+  </data>
+	<data name="ErrorTitle" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+	<data name="ErrorHeading" xml:space="preserve">
+    <value>حدث خطأ.</value>
+  </data>
+	<data name="ErrorMessage" xml:space="preserve">
+    <value>حدث خطأ أثناء معالجة طلبك.</value>
+  </data>
+	<data name="RequestId" xml:space="preserve">
+    <value>معرّف الطلب:</value>
+  </data>
+	<data name="DevelopmentMode" xml:space="preserve">
+    <value>وضع التطوير</value>
+  </data>
+	<data name="DevelopmentModeDescription" xml:space="preserve">
+    <value>سيؤدي التبديل إلى بيئة التطوير إلى عرض معلومات أكثر تفصيلاً حول الخطأ.</value>
+  </data>
+	<data name="DevelopmentWarning" xml:space="preserve">
+    <value>يجب عدم تفعيل بيئة التطوير في التطبيقات المنشورة.</value>
+  </data>
+	<data name="DevelopmentSensitiveInfo" xml:space="preserve">
+    <value> فقد يؤدي ذلك إلى عرض معلومات حساسة عن الاستثناءات للمستخدمين.</value>
+  </data>
+	<data name="DevelopmentDebugging" xml:space="preserve">
+    <value> لتصحيح الأخطاء محلياً، اضبط متغير البيئة ASPNETCORE_ENVIRONMENT على Development ثم أعد تشغيل التطبيق.</value>
   </data>
 </root>
