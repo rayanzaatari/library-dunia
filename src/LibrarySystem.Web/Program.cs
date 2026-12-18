@@ -1,7 +1,6 @@
 using LibrarySystem.Infrastructure;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Web;
-using System.Globalization;
 using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
