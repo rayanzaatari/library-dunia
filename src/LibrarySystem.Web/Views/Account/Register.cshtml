@@ -1,7 +1,7 @@
 
 @model LibrarySystem.Web.ViewModels.RegisterViewModel
 
-<h2>Create Account</h2>
+<h2>@L["CreateAccount"]</h2>
 
 <form asp-action="Register" method="post">
     @Html.AntiForgeryToken()
@@ -32,5 +32,5 @@
         <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Register</button>
+    <button type="submit" class="btn btn-primary">@L["Register"]</button>
 </form>
