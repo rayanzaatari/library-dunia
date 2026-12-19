@@ -1,3 +1,5 @@
+
+using LibrarySystem.Application;
 using LibrarySystem.Infrastructure;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Web;
@@ -18,6 +20,7 @@ builder.Services.AddControllersWithViews()
         options.DataAnnotationLocalizerProvider = (_, factory) =>
             factory.Create(typeof(SharedResource)));
 
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
