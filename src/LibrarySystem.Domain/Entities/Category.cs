@@ -1,4 +1,3 @@
-
 using LibrarySystem.Domain.Common;
 
 namespace LibrarySystem.Domain.Entities;
@@ -20,6 +19,14 @@ public class Category
 
     private readonly List<Book> _books = new();
     public IReadOnlyCollection<Book> Books => _books;
+
+    public void UpdateName(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new DomainException("Category_InvalidName");
+
+        Name = name;
+    }
 
     public void AddBook(Book book)
     {

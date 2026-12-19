@@ -1,6 +1,8 @@
+using LibrarySystem.Application.Interfaces;
 using LibrarySystem.Infrastructure.Identity;
-using Microsoft.AspNetCore.Identity;
 using LibrarySystem.Infrastructure.Persistence;
+using LibrarySystem.Infrastructure.Repositories;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,10 +16,16 @@ public static class DependencyInjection
     {
         var connection = configuration.GetConnectionString("LibraryDb")
             ?? throw new InvalidOperationException("Missing connection string 'LibraryDb'.");
+
         services.AddDbContext<LibraryDbContext>(o => o.UseSqlServer(connection));
+
         services.AddIdentity<ApplicationUser, IdentityRole>(o => o.Password.RequiredLength = 8)
             .AddEntityFrameworkStores<LibraryDbContext>()
             .AddDefaultTokenProviders();
+
+        services.AddScoped<IAuthorRepository, AuthorRepository>();
+        services.AddScoped<ICategoryRepository, CategoryRepository>();
+
         return services;
     }
 }
