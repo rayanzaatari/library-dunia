@@ -1,0 +1,47 @@
+@model LibrarySystem.Web.Models.Books.BookDetailsViewModel
+
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="container mt-4">
+    <h1>Book Details</h1>
+
+    <div class="card mt-4">
+        <div class="card-body">
+            <h3 class="card-title">@Model.Title</h3>
+
+            <hr />
+
+            <dl class="row">
+                <dt class="col-sm-3">ISBN</dt>
+                <dd class="col-sm-9">@Model.Isbn</dd>
+
+                <dt class="col-sm-3">Author</dt>
+                <dd class="col-sm-9">@Model.AuthorName</dd>
+
+                <dt class="col-sm-3">Category</dt>
+                <dd class="col-sm-9">@Model.CategoryName</dd>
+
+                <dt class="col-sm-3">Total Copies</dt>
+                <dd class="col-sm-9">@Model.TotalCopies</dd>
+
+                <dt class="col-sm-3">Available Copies</dt>
+                <dd class="col-sm-9">@Model.AvailableCopies</dd>
+            </dl>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back to Books
+            </a>
+
+            @if (User.IsInRole("Admin") || User.IsInRole("Librarian"))
+            {
+                <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-primary">
+                    Edit Book
+                </a>
+            }
+        </div>
+    </div>
+</div>
