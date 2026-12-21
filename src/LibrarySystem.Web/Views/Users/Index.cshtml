@@ -1,0 +1,85 @@
+
+@model IEnumerable<LibrarySystem.Web.Models.Users.UserListViewModel>
+
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<h1>User Management</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["Message"]
+    </div>
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Create Librarian
+</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Change Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.FullName</td>
+                <td>@user.Email</td>
+                <td>@user.Role</td>
+                <td>
+                    @if (user.IsActive)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactive</span>
+                    }
+                </td>
+                <td>
+                    <form asp-action="ChangeRole" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@user.Id" />
+
+                        <select name="role" class="form-select mb-2">
+                            <option value="Admin" selected="@(user.Role == "Admin")">Admin</option>
+                            <option value="Librarian" selected="@(user.Role == "Librarian")">Librarian</option>
+                            <option value="Borrower" selected="@(user.Role == "Borrower")">Borrower</option>
+                        </select>
+
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            Update Role
+                        </button>
+                    </form>
+                </td>
+                <td>
+                    @if (user.IsActive)
+                    {
+                        <form asp-action="Deactivate" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@user.Id" />
+
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Deactivate
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span>Inactive</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
