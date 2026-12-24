@@ -47,6 +47,32 @@
                                 @L["Privacy"]
                             </a>
                         </li>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <li class="nav-item">
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="nav-link btn btn-link text-dark">
+                @L["Logout"]
+            </button>
+        </form>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">
+            @L["Login"]
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">
+            @L["Register"]
+        </a>
+    </li>
+}
+
                     </ul>
              @await Html.PartialAsync("_LanguageSwitcher")
                 </div>
