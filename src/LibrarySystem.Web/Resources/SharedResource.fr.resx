@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Home" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="Books" xml:space="preserve">
+    <value>Livres</value>
+  </data>
+  <data name="Authors" xml:space="preserve">
+    <value>Auteurs</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Catégories</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Connexion</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Inscription</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Déconnexion</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Confidentialité</value>
+  </data>
+  <data name="Nav_Books" xml:space="preserve">
+    <value>Livres</value>
+  </data>
+  <data name="Nav_Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Loan_Book" xml:space="preserve">
+    <value>Livre</value>
+  </data>
+  <data name="Loan_NoCopies" xml:space="preserve">
+    <value>Aucun exemplaire n'est disponible.</value>
+  </data>
+  <data name="Loan_LimitReached" xml:space="preserve">
+    <value>La limite d'emprunt a été atteinte.</value>
+  </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>Le champ {0} est obligatoire.</value>
+  </data>
+  <data name="AccessDeniedMessage" xml:space="preserve">
+    <value>Vous n'avez pas l'autorisation d'accéder à cette page.</value>
+  </data>
+  <data name="CreateAccount" xml:space="preserve">
+    <value>Créer un compte</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Accès refusé</value>
+  </data>
+  <data name="NoAccount" xml:space="preserve">
+    <value>Vous n'avez pas de compte ?</value>
+  </data>
+  <data name="InvalidLoginAttempt" xml:space="preserve">
+    <value>Tentative de connexion invalide.</value>
+  </data>
+  <data name="RegisterHere" xml:space="preserve">
+    <value>Inscrivez-vous ici</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>Se souvenir de moi</value>
+  </data>
+  <data name="ReturnHome" xml:space="preserve">
+    <value>Retour à l'accueil</value>
+  </data>
+  <data name="HomePageTitle" xml:space="preserve">
+    <value>Page d'accueil</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Bienvenue</value>
+  </data>
+  <data name="LearnAbout" xml:space="preserve">
+    <value>Découvrez</value>
+  </data>
+  <data name="BuildingWebApps" xml:space="preserve">
+    <value>la création d'applications web avec ASP.NET Core</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Erreur</value>
+  </data>
+  <data name="ErrorHeading" xml:space="preserve">
+    <value>Erreur.</value>
+  </data>
+  <data name="ErrorMessage" xml:space="preserve">
+    <value>Une erreur s'est produite lors du traitement de votre demande.</value>
+  </data>
+  <data name="RequestId" xml:space="preserve">
+    <value>Identifiant de la requête :</value>
+  </data>
+  <data name="DevelopmentMode" xml:space="preserve">
+    <value>Mode développement</value>
+  </data>
+  <data name="DevelopmentModeDescription" xml:space="preserve">
+    <value>Le passage à l'environnement de développement affichera des informations plus détaillées sur l'erreur.</value>
+  </data>
+  <data name="DevelopmentWarning" xml:space="preserve">
+    <value>L'environnement de développement ne doit pas être activé pour les applications déployées.</value>
+  </data>
+  <data name="DevelopmentSensitiveInfo" xml:space="preserve">
+    <value> Cela peut afficher des informations sensibles sur les exceptions aux utilisateurs.</value>
+  </data>
+  <data name="DevelopmentDebugging" xml:space="preserve">
+    <value> Pour le débogage local, définissez la variable d'environnement ASPNETCORE_ENVIRONMENT sur Development, puis redémarrez l'application.</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Nom complet</value>
+  </data>
+  <data name="PrivacyPolicyDescription" xml:space="preserve">
+    <value>Utilisez cette page pour détailler la politique de confidentialité de votre site.</value>
+  </data>
+  <data name="Validation_ConfirmPassword" xml:space="preserve">
+    <value>Le mot de passe et sa confirmation ne correspondent pas.</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirmer le mot de passe</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Adresse e-mail</value>
+  </data>
+  <data name="PrivacyPolicyTitle" xml:space="preserve">
+    <value>Politique de confidentialité</value>
+  </data>
+</root>
