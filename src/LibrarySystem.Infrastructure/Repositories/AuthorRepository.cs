@@ -45,6 +45,13 @@ public class AuthorRepository : IAuthorRepository
         await _context.SaveChangesAsync();
     }
 
+    public Task<bool> ExistsByNameAsync(string name, int? excludingId = null)
+    {
+        return _context.Authors.AnyAsync(author =>
+            author.Name.Trim().ToLower() == name.Trim().ToLower() &&
+            (!excludingId.HasValue || author.Id != excludingId.Value));
+    }
+
     public Task<bool> HasBooksAsync(int authorId)
     {
         return _context.Books

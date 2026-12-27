@@ -14,5 +14,7 @@ public interface IAuthorRepository
 
     Task DeleteAsync(Author author);
 
+    Task<bool> ExistsByNameAsync(string name, int? excludingId = null);
+
     Task<bool> HasBooksAsync(int authorId);
 }

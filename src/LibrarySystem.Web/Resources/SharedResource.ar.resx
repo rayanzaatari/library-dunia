@@ -69,4 +69,103 @@
   <data name="ReturnHome" xmlns:d2p1="preserve" xml:space="preserve">
     <value>العودة إلى الرئيسية</value>
   </data>
+  <data name="AddAuthor" xml:space="preserve">
+    <value>إضافة مؤلف</value>
+  </data>
+  <data name="NoAuthorsFound" xml:space="preserve">
+    <value>لم يتم العثور على مؤلفين.</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="AddCategory" xml:space="preserve">
+    <value>إضافة تصنيف</value>
+  </data>
+  <data name="NoCategoriesFound" xml:space="preserve">
+    <value>لم يتم العثور على تصنيفات.</value>
+  </data>
+  <data name="AuthorName" xml:space="preserve">
+    <value>اسم المؤلف</value>
+  </data>
+  <data name="CategoryName" xml:space="preserve">
+    <value>اسم التصنيف</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="EditAuthor" xml:space="preserve">
+    <value>تعديل المؤلف</value>
+  </data>
+  <data name="SaveChanges" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="DeleteAuthor" xml:space="preserve">
+    <value>حذف المؤلف</value>
+  </data>
+  <data name="ConfirmDeleteAuthor" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا المؤلف؟</value>
+  </data>
+  <data name="ConfirmDelete" xml:space="preserve">
+    <value>تأكيد الحذف</value>
+  </data>
+  <data name="EditCategory" xml:space="preserve">
+    <value>تعديل التصنيف</value>
+  </data>
+  <data name="DeleteCategory" xml:space="preserve">
+    <value>حذف التصنيف</value>
+  </data>
+  <data name="ConfirmDeleteCategory" xml:space="preserve">
+    <value>هل أنت متأكد من أنك تريد حذف هذا التصنيف؟</value>
+  </data>
+  <data name="Author_Required" xml:space="preserve">
+    <value>اسم المؤلف مطلوب.</value>
+  </data>
+  <data name="Author_MaxLength" xml:space="preserve">
+    <value>يجب ألا يتجاوز اسم المؤلف 100 حرف.</value>
+  </data>
+  <data name="Category_Required" xml:space="preserve">
+    <value>اسم التصنيف مطلوب.</value>
+  </data>
+  <data name="Category_MaxLength" xml:space="preserve">
+    <value>يجب ألا يتجاوز اسم التصنيف 100 حرف.</value>
+  </data>
+  <data name="Author_InvalidName" xml:space="preserve">
+    <value>اسم المؤلف غير صالح.</value>
+  </data>
+  <data name="Author_UpdateFailed" xml:space="preserve">
+    <value>تعذّر تعديل هذا المؤلف.</value>
+  </data>
+  <data name="Author_HasBooks" xml:space="preserve">
+    <value>لا يمكن حذف هذا المؤلف لأنه مرتبط بكتب.</value>
+  </data>
+  <data name="Category_InvalidName" xml:space="preserve">
+    <value>اسم التصنيف غير صالح.</value>
+  </data>
+  <data name="Category_UpdateFailed" xml:space="preserve">
+    <value>تعذّر تعديل هذا التصنيف.</value>
+  </data>
+  <data name="Category_HasBooks" xml:space="preserve">
+    <value>لا يمكن حذف هذا التصنيف لأنه مرتبط بكتب.</value>
+  </data>
+  <data name="Author_DuplicateName" xml:space="preserve">
+    <value>يوجد مؤلف بهذا الاسم مسبقاً.</value>
+  </data>
+  <data name="Author_NotFound" xml:space="preserve">
+    <value>المؤلف غير موجود.</value>
+  </data>
+  <data name="Category_DuplicateName" xml:space="preserve">
+    <value>يوجد تصنيف بهذا الاسم مسبقاً.</value>
+  </data>
+  <data name="Category_NotFound" xml:space="preserve">
+    <value>التصنيف غير موجود.</value>
+  </data>
 </root>

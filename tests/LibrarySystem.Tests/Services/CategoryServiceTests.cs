@@ -23,21 +23,79 @@ public class CategoryServiceTests
         Assert.Equal("Category_HasBooks", exception.Code);
     }
 
+    [Fact]
+    public async Task AddAsync_WhenCategoryNameAlreadyExists_ThrowsDomainException()
+    {
+        var repository = new FakeCategoryRepository
+        {
+            NameAlreadyExists = true
+        };
+
+        var service = new CategoryService(repository);
+
+        var exception = await Assert.ThrowsAsync<DomainException>(
+            () => service.AddAsync("Test Category"));
+
+        Assert.Equal("Category_DuplicateName", exception.Code);
+    }
+
+    [Fact]
+    public async Task UpdateAsync_WhenCategoryNameAlreadyExists_ThrowsDomainException()
+    {
+        var repository = new FakeCategoryRepository
+        {
+            NameAlreadyExists = true
+        };
+
+        var service = new CategoryService(repository);
+
+        var exception = await Assert.ThrowsAsync<DomainException>(
+            () => service.UpdateAsync(1, "Another Category"));
+
+        Assert.Equal("Category_DuplicateName", exception.Code);
+    }
+
+    [Fact]
+    public async Task GetByIdAsync_WhenCategoryDoesNotExist_ThrowsDomainException()
+    {
+        var repository = new FakeCategoryRepository
+        {
+            CategoryToReturn = null
+        };
+
+        var service = new CategoryService(repository);
+
+        var exception = await Assert.ThrowsAsync<DomainException>(
+            () => service.GetByIdAsync(999));
+
+        Assert.Equal("Category_NotFound", exception.Code);
+    }
+
     private class FakeCategoryRepository : ICategoryRepository
     {
         public bool HasBooks { get; set; }
+
+        public bool NameAlreadyExists { get; set; }
+
+        public Category? CategoryToReturn { get; set; } = new Category("Test Category");
 
         public Task<IReadOnlyList<Category>> GetAllAsync()
             => Task.FromResult<IReadOnlyList<Category>>(new List<Category>());
 
         public Task<Category?> GetByIdAsync(int id)
-            => Task.FromResult<Category?>(new Category("Test Category"));
+            => Task.FromResult(CategoryToReturn);
 
-        public Task AddAsync(Category category) => Task.CompletedTask;
+        public Task AddAsync(Category category)
+            => Task.CompletedTask;
 
-        public Task UpdateAsync(Category category) => Task.CompletedTask;
+        public Task UpdateAsync(Category category)
+            => Task.CompletedTask;
 
-        public Task DeleteAsync(Category category) => Task.CompletedTask;
+        public Task DeleteAsync(Category category)
+            => Task.CompletedTask;
+
+        public Task<bool> ExistsByNameAsync(string name, int? excludingId = null)
+            => Task.FromResult(NameAlreadyExists);
 
         public Task<bool> HasBooksAsync(int categoryId)
             => Task.FromResult(HasBooks);

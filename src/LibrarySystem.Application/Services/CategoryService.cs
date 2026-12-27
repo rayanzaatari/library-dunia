@@ -30,6 +30,9 @@ public class CategoryService
 
     public async Task AddAsync(string name)
     {
+        if (await _categoryRepository.ExistsByNameAsync(name))
+            throw new DomainException("Category_DuplicateName");
+
         var category = new Category(name);
 
         await _categoryRepository.AddAsync(category);
@@ -38,6 +41,9 @@ public class CategoryService
     public async Task UpdateAsync(int id, string name)
     {
         var category = await GetByIdAsync(id);
+
+        if (await _categoryRepository.ExistsByNameAsync(name, id))
+            throw new DomainException("Category_DuplicateName");
 
         category.UpdateName(name);
 
