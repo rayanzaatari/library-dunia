@@ -1,8 +1,10 @@
+
 using LibrarySystem.Domain.Common;
+
 namespace LibrarySystem.Domain.Entities;
 
-public class Book {
-
+public class Book
+{
     public int Id { get; private set; }
     public string Isbn { get; private set; } = string.Empty;
     public string Title { get; private set; } = string.Empty;
@@ -20,21 +22,44 @@ public class Book {
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(isbn);
         ArgumentException.ThrowIfNullOrWhiteSpace(title);
+
         Isbn = isbn.Trim();
         Title = title.Trim();
         AuthorId = authorId;
         CategoryId = categoryId;
     }
+
+    public void UpdateDetails(
+        string isbn,
+        string title,
+        int authorId,
+        int categoryId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(isbn);
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+
+        Isbn = isbn.Trim();
+        Title = title.Trim();
+        AuthorId = authorId;
+        CategoryId = categoryId;
+    }
+
     public void CheckOut()
     {
-        if (AvailableCopies == 0) throw new DomainException("Loan_NoCopies");
+        if (AvailableCopies == 0)
+            throw new DomainException("Loan_NoCopies");
+
         AvailableCopies--;
     }
+
     public void CheckIn()
     {
-        if (AvailableCopies >= TotalCopies) throw new DomainException("Loan_NothingToReturn");
+        if (AvailableCopies >= TotalCopies)
+            throw new DomainException("Loan_NothingToReturn");
+
         AvailableCopies++;
     }
+
     public void AddCopies(int quantity)
     {
         EnsurePositive(quantity);
@@ -45,13 +70,17 @@ public class Book {
     public void RemoveCopies(int quantity)
     {
         EnsurePositive(quantity);
-        if (quantity > AvailableCopies) throw new DomainException("Stock_NotEnoughAvailable");
+
+        if (quantity > AvailableCopies)
+            throw new DomainException("Stock_NotEnoughAvailable");
+
         TotalCopies -= quantity;
         AvailableCopies -= quantity;
     }
 
     private static void EnsurePositive(int quantity)
     {
-        if (quantity <= 0) throw new DomainException("Stock_QuantityMustBePositive");
+        if (quantity <= 0)
+            throw new DomainException("Stock_QuantityMustBePositive");
     }
 }

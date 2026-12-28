@@ -1,3 +1,4 @@
+using LibrarySystem.Application.Services;
 using LibrarySystem.Application.Interfaces;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Infrastructure.Persistence;
@@ -25,6 +26,8 @@ public static class DependencyInjection
 
         services.AddScoped<IAuthorRepository, AuthorRepository>();
         services.AddScoped<ICategoryRepository, CategoryRepository>();
+        services.AddScoped<IBookRepository, BookRepository>();
+        services.AddScoped<BookService>();
 
         return services;
     }
