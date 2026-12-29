@@ -1,7 +1,7 @@
 
 @model LibrarySystem.Web.ViewModels.LoginViewModel
 
-<h2>Login</h2>
+<h2>@L["Login"]</h2>
 
 <form asp-action="Login" method="post">
     @Html.AntiForgeryToken()
@@ -23,14 +23,14 @@
     <div class="form-check mb-3">
         <input asp-for="RememberMe" class="form-check-input" />
         <label asp-for="RememberMe" class="form-check-label">
-            Remember Me
+            @L["RememberMe"]
         </label>
     </div>
 
-    <button type="submit" class="btn btn-primary">Login</button>
+    <button type="submit" class="btn btn-primary">@L["Login"]</button>
 </form>
 
 <p>
-    Don't have an account?
-    <a asp-action="Register">Register here</a>
+    @L["NoAccount"]
+    <a asp-action="Register">@L["RegisterHere"]</a>
 </p>
