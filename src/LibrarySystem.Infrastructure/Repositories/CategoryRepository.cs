@@ -45,6 +45,13 @@ public class CategoryRepository : ICategoryRepository
         await _context.SaveChangesAsync();
     }
 
+    public Task<bool> ExistsByNameAsync(string name, int? excludingId = null)
+    {
+        return _context.Categories.AnyAsync(category =>
+            category.Name.Trim().ToLower() == name.Trim().ToLower() &&
+            (!excludingId.HasValue || category.Id != excludingId.Value));
+    }
+
     public Task<bool> HasBooksAsync(int categoryId)
     {
         return _context.Books

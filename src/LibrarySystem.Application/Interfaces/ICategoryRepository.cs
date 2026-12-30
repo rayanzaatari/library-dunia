@@ -14,5 +14,7 @@ public interface ICategoryRepository
 
     Task DeleteAsync(Category category);
 
+    Task<bool> ExistsByNameAsync(string name, int? excludingId = null);
+
     Task<bool> HasBooksAsync(int categoryId);
 }

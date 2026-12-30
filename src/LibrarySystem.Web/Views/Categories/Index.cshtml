@@ -1,14 +1,19 @@
 
+@using LibrarySystem.Web
+@using Microsoft.Extensions.Localization
 @model IEnumerable<LibrarySystem.Web.Models.Categories.CategoryListViewModel>
+@inject IStringLocalizer<SharedResource> Localizer
 
 @{
-    ViewData["Title"] = "Categories";
+    ViewData["Title"] = Localizer["Categories"];
 }
 
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1>Categories</h1>
-        <a asp-action="Create" class="btn btn-primary">Add Category</a>
+        <h1>@Localizer["Categories"]</h1>
+        <a asp-action="Create" class="btn btn-primary">
+            @Localizer["AddCategory"]
+        </a>
     </div>
 
     @if (TempData["ErrorMessage"] is string errorMessage)
@@ -18,15 +23,15 @@
 
     @if (!Model.Any())
     {
-        <p>No categories found.</p>
+        <p>@Localizer["NoCategoriesFound"]</p>
     }
     else
     {
         <table class="table table-striped">
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Actions</th>
+                    <th>@Localizer["Name"]</th>
+                    <th>@Localizer["Actions"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -35,11 +40,17 @@
                     <tr>
                         <td>@category.Name</td>
                         <td>
-                            <a asp-action="Edit" asp-route-id="@category.Id"
-                               class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-action="Edit"
+                               asp-route-id="@category.Id"
+                               class="btn btn-sm btn-warning">
+                                @Localizer["Edit"]
+                            </a>
 
-                            <a asp-action="Delete" asp-route-id="@category.Id"
-                               class="btn btn-sm btn-danger">Delete</a>
+                            <a asp-action="Delete"
+                               asp-route-id="@category.Id"
+                               class="btn btn-sm btn-danger">
+                                @Localizer["Common_Delete"]
+                            </a>
                         </td>
                     </tr>
                 }

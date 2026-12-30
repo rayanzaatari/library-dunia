@@ -1,21 +1,28 @@
 
 using LibrarySystem.Application.Services;
 using LibrarySystem.Domain.Common;
+using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Web.Models.Authors;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace LibrarySystem.Web.Controllers;
 
+[Authorize(Roles = AppRoles.Admin + "," + AppRoles.Librarian)]
 public class AuthorsController : Controller
 {
     private readonly AuthorService _authorService;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public AuthorsController(AuthorService authorService)
+    public AuthorsController(
+        AuthorService authorService,
+        IStringLocalizer<SharedResource> localizer)
     {
         _authorService = authorService;
+        _localizer = localizer;
     }
 
-   
     public async Task<IActionResult> Index()
     {
         var authors = await _authorService.GetAllAsync();
@@ -28,12 +35,13 @@ public class AuthorsController : Controller
 
         return View(model);
     }
-    
+
     [HttpGet]
     public IActionResult Create()
     {
         return View(new AuthorFormViewModel());
     }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(AuthorFormViewModel model)
@@ -46,12 +54,16 @@ public class AuthorsController : Controller
             await _authorService.AddAsync(model.Name);
             return RedirectToAction(nameof(Index));
         }
-        catch (DomainException)
+        catch (DomainException ex)
         {
-            ModelState.AddModelError(nameof(model.Name), "Invalid author name.");
+            ModelState.AddModelError(
+                nameof(model.Name),
+                _localizer[ex.Message]);
+
             return View(model);
         }
     }
+
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
@@ -72,6 +84,7 @@ public class AuthorsController : Controller
             return NotFound();
         }
     }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, AuthorFormViewModel model)
@@ -87,12 +100,16 @@ public class AuthorsController : Controller
             await _authorService.UpdateAsync(id, model.Name);
             return RedirectToAction(nameof(Index));
         }
-        catch (DomainException)
+        catch (DomainException ex)
         {
-            ModelState.AddModelError(nameof(model.Name), "Unable to update this author.");
+            ModelState.AddModelError(
+                nameof(model.Name),
+                _localizer[ex.Message]);
+
             return View(model);
         }
     }
+
     [HttpGet]
     public async Task<IActionResult> Delete(int id)
     {
@@ -113,6 +130,7 @@ public class AuthorsController : Controller
             return NotFound();
         }
     }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -121,11 +139,9 @@ public class AuthorsController : Controller
         {
             await _authorService.DeleteAsync(id);
         }
-        catch (DomainException)
+        catch (DomainException ex)
         {
-            TempData["ErrorMessage"] =
-                "This author cannot be deleted because they have books.";
-
+            TempData["ErrorMessage"] = _localizer[ex.Message].Value;
         }
 
         return RedirectToAction(nameof(Index));

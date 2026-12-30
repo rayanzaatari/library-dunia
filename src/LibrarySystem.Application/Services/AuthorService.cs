@@ -30,6 +30,9 @@ public class AuthorService
 
     public async Task AddAsync(string name)
     {
+        if (await _authorRepository.ExistsByNameAsync(name))
+            throw new DomainException("Author_DuplicateName");
+
         var author = new Author(name);
 
         await _authorRepository.AddAsync(author);
@@ -38,6 +41,9 @@ public class AuthorService
     public async Task UpdateAsync(int id, string name)
     {
         var author = await GetByIdAsync(id);
+
+        if (await _authorRepository.ExistsByNameAsync(name, id))
+            throw new DomainException("Author_DuplicateName");
 
         author.UpdateName(name);
 
