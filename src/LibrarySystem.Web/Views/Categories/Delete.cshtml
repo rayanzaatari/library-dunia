@@ -1,0 +1,30 @@
+@using LibrarySystem.Web
+@using Microsoft.Extensions.Localization
+@model LibrarySystem.Web.Models.Categories.CategoryListViewModel
+@inject IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["DeleteCategory"];
+}
+
+<div class="container mt-4">
+    <h1>@Localizer["DeleteCategory"]</h1>
+
+    <div class="alert alert-warning">
+        @Localizer["ConfirmDeleteCategory"]
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-2">@Localizer["Name"]</dt>
+        <dd class="col-sm-10">@Model.Name</dd>
+    </dl>
+
+    <form asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-danger">
+            @Localizer["ConfirmDelete"]
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">
+            @Localizer["Cancel"]
+        </a>
+    </form>
+</div>

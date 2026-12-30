@@ -1,0 +1,36 @@
+
+@using LibrarySystem.Web
+@using Microsoft.Extensions.Localization
+@model LibrarySystem.Web.Models.Authors.AuthorFormViewModel
+@inject IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["AddAuthor"];
+}
+
+<div class="container mt-4">
+    <h1>@Localizer["AddAuthor"]</h1>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">
+                @Localizer["AuthorName"]
+            </label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            @Localizer["Save"]
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">
+            @Localizer["Cancel"]
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

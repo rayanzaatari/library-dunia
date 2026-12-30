@@ -1,0 +1,60 @@
+
+@using LibrarySystem.Web
+@using Microsoft.Extensions.Localization
+@model IEnumerable<LibrarySystem.Web.Models.Authors.AuthorListViewModel>
+@inject IStringLocalizer<SharedResource> Localizer
+
+@{
+    ViewData["Title"] = Localizer["Authors"];
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>@Localizer["Authors"]</h1>
+        <a asp-action="Create" class="btn btn-primary">
+            @Localizer["AddAuthor"]
+        </a>
+    </div>
+
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="alert alert-danger">@errorMessage</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <p>@Localizer["NoAuthorsFound"]</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>@Localizer["Name"]</th>
+                    <th>@Localizer["Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var author in Model)
+                {
+                    <tr>
+                        <td>@author.Name</td>
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@author.Id"
+                               class="btn btn-sm btn-warning">
+                                @Localizer["Edit"]
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@author.Id"
+                               class="btn btn-sm btn-danger">
+                                @Localizer["Common_Delete"]
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
